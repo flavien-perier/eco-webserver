@@ -1,2 +1,28 @@
 [tools]
 node = "24"
+
+[tasks.install]
+description = "Install dependencies"
+sources = ["package.json", "package-lock.json"]
+outputs = ["node_modules/.package-lock.json"]
+run = "npm install"
+
+[tasks.dev]
+depends = ["install"]
+description = "Start the server with the test site"
+env = { ECO_DIST_DIR = "tests/testDist", ECO_CACHE_DIR = "/tmp/eco-webserver", ECO_LOG_DIR = "/tmp/eco-webserver.log" }
+run = "node cli.ts"
+
+[tasks.build]
+depends = ["install"]
+description = "Build the npm package into lib/"
+run = "npm run build"
+
+[tasks.test]
+depends = ["install"]
+description = "Run the tests"
+run = "npm test"
+
+[tasks.docker]
+description = "Build the Docker image"
+run = "docker build -t flavienperier/eco-webserver:latest ."
